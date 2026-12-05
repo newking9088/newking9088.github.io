@@ -1,46 +1,78 @@
 ---
-// Decorative data-flow motif used in the hero: sources and knowledge feed a
-// pipeline, which publishes data that the application reads.
+// Hero diagram: sources and verified knowledge feed one pipeline, which
+// publishes data that the application reads. Pulses show data moving.
 const nodes: Record<string, [number, number, string]> = {
-  s1: [50, 70, "record"],
-  s2: [50, 160, "usage"],
-  s3: [50, 250, "market"],
-  kb: [170, 300, "knowledge"],
-  p: [210, 160, "pipeline"],
-  pub: [330, 160, "published"],
-  app: [440, 160, "app"],
+  s1: [56, 64, "record"],
+  s2: [56, 160, "usage"],
+  s3: [56, 256, "market"],
+  kb: [176, 300, "knowledge"],
+  p: [214, 160, "pipeline"],
+  pub: [332, 160, "published"],
+  app: [444, 160, "app"],
 };
 const edges: [string, string][] = [["s1", "p"], ["s2", "p"], ["s3", "p"], ["kb", "p"], ["p", "pub"], ["pub", "app"]];
 const major = new Set(["p", "pub", "app"]);
+const d = (a: string, b: string) => `M${nodes[a][0]} ${nodes[a][1]} L${nodes[b][0]} ${nodes[b][1]}`;
 ---
-<svg class="motif" viewBox="0 0 490 340" aria-hidden="true">
-  <defs>
-    <pattern id="motif-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.7" />
-    </pattern>
-    <radialGradient id="motif-fade" cx="0.55" cy="0.5" r="0.6">
-      <stop offset="0" stop-color="white" stop-opacity="1" />
-      <stop offset="1" stop-color="white" stop-opacity="0" />
-    </radialGradient>
-    <mask id="motif-mask"><rect width="490" height="340" fill="url(#motif-fade)" /></mask>
-  </defs>
-  <rect width="490" height="340" fill="url(#motif-grid)" mask="url(#motif-mask)" />
-  {edges.map(([a, b]) => (
-    <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} class="edge" />
-  ))}
-  {Object.entries(nodes).map(([k, [x, y, label]]) => (
-    <g>
-      <circle cx={x} cy={y} r={major.has(k) ? 13 : 8} class={major.has(k) ? "node major" : "node"} />
-      <text x={x} y={k === "kb" ? y + 30 : y - 22} class="lbl">{label}</text>
-    </g>
-  ))}
-</svg>
+<figure class="panel">
+  <div class="panel-bar" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="panel-title">decision system</span>
+  </div>
+  <svg class="motif" viewBox="0 0 500 340" role="img" aria-label="Diagram: record, usage and market sources plus a knowledge base feed a pipeline, which publishes data that the application reads.">
+    <defs>
+      <pattern id="motif-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+        <path d="M25 0H0V25" fill="none" stroke="var(--border)" stroke-width="1" />
+      </pattern>
+      <radialGradient id="motif-fade" cx="0.5" cy="0.5" r="0.62">
+        <stop offset="0" stop-color="white" stop-opacity="0.9" />
+        <stop offset="1" stop-color="white" stop-opacity="0" />
+      </radialGradient>
+      <mask id="motif-mask"><rect width="500" height="340" fill="url(#motif-fade)" /></mask>
+      <radialGradient id="pulse-g">
+        <stop offset="0" stop-color="var(--accent)" stop-opacity="1" />
+        <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <rect width="500" height="340" fill="url(#motif-grid)" mask="url(#motif-mask)" />
+    {edges.map(([a, b]) => <path d={d(a, b)} class="edge" />)}
+    {edges.map(([a, b], i) => (
+      <circle r="5" class="pulse" fill="url(#pulse-g)" style={`offset-path: path('${d(a, b)}'); animation-delay: ${(i % 4) * 0.45 + (i > 3 ? 1.1 : 0)}s;`} />
+    ))}
+    {Object.entries(nodes).map(([k, [x, y, label]]) => (
+      <g>
+        {major.has(k) && <circle cx={x} cy={y} r="22" class="halo" />}
+        <circle cx={x} cy={y} r={major.has(k) ? 12 : 7} class={major.has(k) ? "node major" : "node"} />
+        <text x={x} y={k === "kb" ? y + 28 : y - (major.has(k) ? 30 : 18)} class={major.has(k) ? "lbl strong" : "lbl"}>{label}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>Verified knowledge and source evidence meet in one pipeline. The application reads only what it publishes.</figcaption>
+</figure>
 
 <style>
-  .motif { width: 100%; height: auto; display: block; }
-  .edge { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.8; animation: flow 1.6s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -22; } }
-  .node { fill: var(--bg); stroke: var(--text-faint); stroke-width: 2; }
-  .node.major { stroke: var(--accent); }
-  .lbl { font-size: 12px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; letter-spacing: 0.03em; }
+  .panel {
+    margin: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .panel-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); display: block; }
+  .panel-title { font-family: var(--mono); font-size: 0.75rem; color: var(--text-faint); }
+  .motif { width: 100%; height: auto; display: block; padding: 8px 8px 0; }
+  .edge { stroke: var(--border-strong); stroke-width: 1.5; fill: none; }
+  .pulse { offset-rotate: 0deg; animation: travel 2.6s cubic-bezier(.45,0,.55,1) infinite; opacity: 0; }
+  @keyframes travel {
+    0% { offset-distance: 0%; opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+  .halo { fill: var(--accent); opacity: 0.08; }
+  .node { fill: var(--surface); stroke: var(--text-faint); stroke-width: 1.8; }
+  .node.major { stroke: var(--accent); stroke-width: 2.4; }
+  .lbl { font-family: var(--mono); font-size: 11.5px; fill: var(--text-faint); text-anchor: middle; }
+  .lbl.strong { fill: var(--text-muted); font-weight: 600; }
+  figcaption { padding: 4px 18px 16px; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.5; }
 </style>
