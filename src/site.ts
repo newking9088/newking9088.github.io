@@ -4,7 +4,7 @@ export const site = {
   role: "Senior Principal AI/ML Engineer",
   tagline: "I take AI from an executive question to a governed production system.",
   description:
-    "Nawaraj Paudel leads AI decision-support programs from problem framing to production: governed data, grounded models and delivery adopted across teams.",
+    "Senior Principal AI/ML Engineer. AI decision-support used by about 1,000 users across 10+ teams and 5+ programs, with an estimated $5M+ a year in savings. PhD, Physics.",
   email: "newking9088@gmail.com",
   linkedin: "https://www.linkedin.com/in/nawarajpaudel",
   github: "https://github.com/newking9088",
