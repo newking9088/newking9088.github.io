@@ -1,0 +1,84 @@
+---
+title: Agentic fraud risk assessment platform
+summary: A multi-tenant platform that turns a business-process document into a rated fraud risk register. The model classifies and explains, deterministic code scores, and a person approves every step.
+order: 2
+role: Architect and engineer
+stack: [FastAPI, React, PostgreSQL row-level security, OpenAI-compatible LLM, Better Auth, GitHub Actions]
+outcomes:
+  - { value: "7", label: "guided steps, each human-reviewed" }
+  - { value: "96", label: "diagnostic questions, answered in two passes" }
+  - { value: "3", label: "industry sample packs: banking, e-commerce, insurance" }
+repo: https://github.com/newking9088/risk_control_assessment_agentic_solution
+---
+
+This is a reference implementation built on synthetic data. It is not tied to
+any organization, and the taxonomy, control library and question bank are data
+files, so the same code serves a bank, an online retailer or an insurer.
+
+## The problem
+
+A fraud risk assessment asks a business unit three things: which fraud risks
+apply, how bad they could be, and how well the controls hold up. Done by hand
+it means reading process documents, answering a long questionnaire, mapping
+risks to controls and writing defensible rationales. It takes days per unit,
+and the quality depends on who does it.
+
+The output is also a record that a risk owner signs and an auditor challenges.
+A model that simply emits a rating is not good enough, because nobody can
+explain why it said "High".
+
+## Constraints I designed for
+
+- **Every rating is reproducible.** The same inputs always give the same
+  rating, and a reviewer can follow how it was reached.
+- **Ambiguity resolves toward surfacing risk.** A false "no" hides an exposure,
+  while a false "yes" costs a reviewer a minute.
+- **The model and the evidence can disagree**, and when they do a person
+  decides.
+- **Tenants never see each other's data**, even if a route has a bug.
+- **Works for more than one industry** without a code change.
+
+## How the AI is used
+
+This is a set of deterministic pipelines with single-shot model calls, with a
+person approving each step. It is not an autonomous agent, and that is a
+deliberate choice for a record that people sign.
+
+| Step | The model | Code |
+|---|---|---|
+| Unit profile | Summarizes the uploaded document into overview, fraud surface and profile | Validates the upload, extracts text, chunks it, persists the snapshot |
+| Questionnaire | Answers 96 questions with evidence, in two passes | Decides which follow-up questions the first pass triggers |
+| Risk applicability | Judges whether each risk applies and drafts a risk statement | Enforces the statement format and length, computes confidence |
+| Inherent risk | Proposes likelihood and five impact labels | Validates labels, takes the worst impact, looks up the rating |
+| Controls | Scores design and operating effectiveness | Aggregates per risk as the weakest control |
+| Residual risk | Nothing | Matrix lookup of inherent rating by control effectiveness |
+
+The rule I applied throughout: the model classifies and explains, and code
+decides the number.
+
+## Decisions and why
+
+| Decision | Instead of | Why |
+|---|---|---|
+| The model picks from closed label sets; matrices produce the rating | Letting the model emit the rating | Results are reproducible, a bad label cannot corrupt a rating, and the logic is unit-testable |
+| Two-pass questionnaire | One prompt with all 96 questions | A small mandatory profile triggers only the relevant follow-ups, so cost follows the unit's complexity |
+| Silence in the evidence defaults to "yes" | Defaulting to "no" | Missing an exposure is the expensive error |
+| Flag a risk for review when the model says "no" but two or more relevant answers say "yes" | Trusting the model, or reviewing everything | Two independent signals disagreeing is a cheap trigger for human attention |
+| Tenant isolation in Postgres row-level security | Filtering by tenant in application code | A route bug cannot leak another tenant's rows, and tests run against a real database to prove it |
+| Taxonomy, controls and questions as uploaded data | Industry-specific code branches | A new industry is a content change |
+
+## What I would do next
+
+The repository lists its limits openly, and these are the first things I would
+close:
+
+- A golden-set evaluation harness for the applicability and rating labels, run
+  in CI.
+- A versioned prompt registry, with the version stored next to each result.
+- Defenses against prompt injection in uploaded documents, and schema
+  validation on model output.
+- Semantic retrieval for large or multi-document assessments. Today the
+  system selects context by category and order, which suits a single document.
+
+The repository holds the architecture diagrams, the AI design document with
+its guardrails and known limitations, and the decision records.
