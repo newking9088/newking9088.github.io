@@ -7,14 +7,15 @@ import { site } from "../site";
 
 const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 const featured = work.find((w) => w.data.featured)!;
-const others = work.filter((w) => !w.data.featured).slice(0, 4);
+const selected = work.filter((w) => !w.data.featured && w.data.tier === "selected");
+const handsOn = work.filter((w) => w.data.tier === "hands-on");
 const writing = (await getCollection("writing")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const stats = [
-  { value: "15", label: "person AI team led at PwC" },
-  { value: "4", label: "S&P 500 financial institutions served" },
-  { value: "1,000s", label: "users on systems I architect" },
-  { value: "PhD", label: "Physics, Florida State University" },
+  { value: "$5M+", label: "estimated annual cost savings" },
+  { value: "Days", label: "for bill-of-materials analysis that took months" },
+  { value: "6 months", label: "prototype to production, first phase" },
+  { value: "10+ teams", label: "across 5+ programs on my architecture and templates" },
 ];
 
 const orgs = ["Northrop Grumman", "PwC", "National High Magnetic Field Laboratory", "Florida State University"];
@@ -45,14 +46,15 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="role-pill"><span class="pulse-dot" aria-hidden="true"></span>{site.role} · Northrop Grumman</p>
-        <h1>I design AI systems that engineers can <span class="grad">check</span>.</h1>
+        <h1>I take AI from an executive question to a <span class="grad">governed</span> production system.</h1>
         <p class="lede">
-          Decision-support architecture from the data up: governed pipelines, grounded
-          models, controlled rule changes and production delivery.
+          I lead AI decision-support from problem framing to delivery, used by about 1,000
+          users and adopted across 10+ teams and 5+ programs. Before that I led a
+          15-person AI team at PwC serving four S&amp;P 500 financial institutions.
         </p>
         <div class="cta">
-          <a class="btn primary" href="/work/governed-decision-system/">See the flagship design <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn" href="/writing/">Read my writing</a>
+          <a class="btn primary" href={`/work/${featured.id}/`}>How I lead an AI program <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/work/governed-decision-system/">See the flagship architecture</a>
         </div>
       </div>
       <div class="hero-art">
@@ -79,7 +81,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
   <section class="section container" aria-labelledby="positions">
     <header class="head">
       <p class="eyebrow">Principles</p>
-      <h2 id="positions">Positions I hold as an architect</h2>
+      <h2 id="positions">Principles I lead with</h2>
     </header>
     <ol class="positions">
       {positions.map((p, i) => (
@@ -95,8 +97,8 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
   <section class="section container" aria-labelledby="featured">
     <header class="head split">
       <div>
-        <p class="eyebrow">Featured</p>
-        <h2 id="featured">Flagship case study</h2>
+        <p class="eyebrow">Leadership</p>
+        <h2 id="featured">From executive request to adopted system</h2>
       </div>
       <a class="more" href="/work/">All work <span aria-hidden="true">&rarr;</span></a>
     </header>
@@ -105,7 +107,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
         <h3>{featured.data.title}</h3>
         <p class="feature-summary">{featured.data.summary}</p>
         <ul class="tags">{featured.data.stack.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
-        <span class="arrow-link">Explore the interactive architecture <span aria-hidden="true">&rarr;</span></span>
+        <span class="arrow-link">{featured.data.cta ?? "Read the case study"} <span aria-hidden="true">&rarr;</span></span>
       </div>
       <dl class="feature-stats">
         {featured.data.outcomes.map((o) => (
@@ -119,12 +121,12 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
     <header class="head split">
       <div>
         <p class="eyebrow">Selected work</p>
-        <h2 id="selected">Pipelines, agents and evaluation</h2>
+        <h2 id="selected">Architecture, governed AI and agents</h2>
       </div>
       <a class="more" href="/work/">All case studies <span aria-hidden="true">&rarr;</span></a>
     </header>
-    <div class="grid grid-2">
-      {others.map((w) => (
+    <div class="grid grid-3">
+      {selected.map((w) => (
         <WorkCard
           href={`/work/${w.id}/`}
           title={w.data.title}
@@ -133,6 +135,22 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
           tags={w.data.stack}
         />
       ))}
+    </div>
+
+    <div class="hands-on" aria-labelledby="hands-on">
+      <h3 id="hands-on">Hands-on range</h3>
+      <ul>
+        {handsOn.map((w) => (
+          <li>
+            <a href={`/work/${w.id}/`}>{w.data.title}</a>
+            {w.data.outcomes[0] && <span class="ho-metric">{w.data.outcomes[0].value} {w.data.outcomes[0].label}</span>}
+          </li>
+        ))}
+        <li>
+          <a href="https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation">Property valuation and recommendation</a>
+          <span class="ho-metric">valuations within a 5% margin</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -164,8 +182,8 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
     <div class="contact">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2>Talk about AI architecture</h2>
-        <p class="muted">Agentic systems, governed data foundations, and taking AI from prototype to production.</p>
+        <h2>Talk about leading AI programs</h2>
+        <p class="muted">AI strategy and triage, governed architecture, agentic systems with clear limits, and taking AI from prototype to production.</p>
       </div>
       <div class="cta">
         <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>
@@ -282,4 +300,12 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
   .contact .eyebrow { color: var(--accent); margin-bottom: var(--space-2); }
   .contact h2 { margin-bottom: var(--space-2); font-size: var(--step-3); }
   .contact p { margin: 0; }
+  /* Hands-on strip */
+  .hands-on { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--border); }
+  .hands-on h3 { font-size: var(--step-0); font-weight: 600; color: var(--text-muted); margin: 0 0 var(--space-3); }
+  .hands-on ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  @media (min-width: 720px) { .hands-on ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+  .hands-on li { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .hands-on a { font-weight: 550; }
+  .ho-metric { color: var(--text-muted); font-size: var(--step--1); }
 </style>

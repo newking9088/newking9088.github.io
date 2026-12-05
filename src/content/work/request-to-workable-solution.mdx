@@ -1,17 +1,20 @@
 ---
-title: From a request to a workable solution
-summary: "How I handle AI requests from leaders and business teams: decide what is worth building, fix the data first, ship a small version that earns trust, and expand only on demand."
-order: 3
+title: How I lead an AI program from request to production
+summary: "How I turn executive AI requests into funded, adopted systems: decide what is worth building, fix the data first, ship a small release that earns trust, and expand only on demand."
+order: 1
+featured: true
+cta: Read how I lead an AI program
 role: Architect and technical advisor to business and engineering teams
 stack: [Use-case triage, Data governance, Stakeholder alignment, Scope and ROI, Adoption planning]
 outcomes:
-  - { value: "2", label: "domains first, with a design that carries 10 or more" }
-  - { value: "1 of 2", label: "overlapping data sources retained, to avoid paying twice" }
+  - { value: "4", label: "questions answered in writing before any build" }
+  - { value: "1", label: "owner, measure and stop rule for every pilot" }
+  - { value: "0", label: "tools shipped without an adoption plan" }
 ---
 
-This is a pattern from my own practice, described without any employer, system
-or vendor. It is the part of the work that decides whether the architecture
-ever matters.
+This is how I work, described as a pattern without any employer, program,
+system or vendor. It is the part of the work that decides whether the
+architecture ever matters.
 
 ## The pattern
 
@@ -54,20 +57,19 @@ more review the design needs before it reaches anyone.
 
 ## Start with a workable solution
 
-I do not build everything first. On one program I began with two domains. Before
-adding more, I talked through the problems the teams already felt: manual risk
-dependencies, and data that lived in silos and could not be trusted for
-anything automated.
+I do not build everything first. I start with one or two domains where the
+pain is already felt, typically manual dependencies and data that lives in
+silos and cannot be trusted for anything automated.
 
-The first release was a deliberate, workable version that showed the
-potential return and the benefits to the people who would use it. That earned
-stakeholder support. Then I took requests from users to decide what to add,
-one domain at a time. The design carries ten or more, but each addition has to
-show demand and a cost the return covers.
+The first release is a deliberate, workable version that shows the return
+and the benefit to the people who will use it. That earns sponsor support.
+User requests then decide what comes next, one domain at a time. The design
+carries many more, but each addition has to show demand and a cost the return
+covers.
 
 ## Data readiness comes before models
 
-I recommended a governance model that answered the data problem directly:
+The governance model I put in place answers the data problem directly:
 
 - Named owners for each dataset, with decision rights.
 - One contract for what each layer holds, so every domain follows it.
@@ -78,17 +80,16 @@ I recommended a governance model that answered the data problem directly:
 
 ## Winning trust and bringing teams together
 
-Most of the work is conversation. I worked with the teams who understand the
-data and those who hold the decisions, and with people who have very different
-views of what AI can do. The shared definitions, the recorded decisions and
-the clear approvers made it possible to move together without anyone feeling
-overruled.
+Most of the work is conversation. I work with the teams who understand the
+data and those who hold the decisions, and with people who have very
+different views of what AI can do. Shared definitions, recorded decisions and
+clear approvers let them move together without anyone feeling overruled.
 
 ## Advising on sources and cost
 
-Two overlapping data sources were in play. I compared what each added and
-recommended keeping one, so the organization stopped paying for both while
-losing nothing it needed.
+When overlapping data sources are in play, I compare what each adds and
+recommend keeping only what earns its cost, so the organization stops paying
+twice and loses nothing it needs.
 
 ## Scope discipline
 

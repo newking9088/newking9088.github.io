@@ -4,7 +4,8 @@ import { site } from "../site";
 
 const facts = [
   { k: "Role", v: "Senior Principal AI/ML Engineer, Northrop Grumman" },
-  { k: "Focus", v: "AI decision systems, governed data, production delivery" },
+  { k: "Scope", v: "About 1,000 users; 10+ teams across 5+ programs" },
+  { k: "Focus", v: "AI programs from problem framing to production" },
   { k: "Education", v: "PhD, Physics, Florida State University" },
   { k: "Based in", v: "Maryland, U.S. citizen" },
 ];
@@ -13,8 +14,8 @@ const path = [
   {
     org: "Northrop Grumman",
     title: "Senior Principal AI/ML Engineer",
-    body: "Architecture for AI decision-support platforms, taken from prototype to production for thousands of users. Reusable delivery templates and architecture reviews that let other teams ship the same way.",
-    link: { href: "/work/governed-decision-system/", label: "The design pattern I use" },
+    body: "Lead architect for AI decision-support used by about 1,000 users. Took the first phase from prototype to production in six months, cut bill-of-materials analysis from months to days, and delivered an estimated $5M+ a year in cost savings. My architecture, delivery templates and reviews are now used by 10+ teams across 5+ programs. I also mentor engineers.",
+    link: { href: "/work/request-to-workable-solution/", label: "How I lead an AI program" },
   },
   {
     org: "PwC",
@@ -30,10 +31,10 @@ const path = [
 ];
 
 const topics = [
-  { t: "Architecture reviews", d: "For AI systems headed to production: data contracts, failure behavior, governance and the path to deploy." },
+  { t: "AI strategy and triage", d: "Turning executive requests into a funded first release with an owner, a measure and a stop rule, and saying no to the rest." },
   { t: "Agentic systems", d: "Tool calling, MCP and multi-agent orchestration, with clear limits on what a model may decide." },
-  { t: "Data foundations for AI", d: "Pipelines that keep missing data honest and every answer traceable to its evidence." },
-  { t: "Prototype to production", d: "Evaluation before rollout, capacity and latency budgets, and GitOps delivery." },
+  { t: "Data governance", d: "Named owners with decision rights, one contract per layer, and a steward worklist so data is fixed where it starts." },
+  { t: "Prototype to production", d: "Architecture reviews, evaluation before rollout, capacity and latency budgets, and GitOps delivery." },
 ];
 
 const range = [
@@ -49,11 +50,12 @@ const range = [
     <section class="intro">
       <div class="intro-copy">
         <p class="eyebrow">About</p>
-        <h1>I build the parts of AI systems that make them trustworthy.</h1>
+        <h1>I lead AI from the question to production.</h1>
         <p class="lede">
-          I am responsible for the architecture of AI decision-support systems that engineers rely
-          on to make design choices: the data underneath them, the rules and models that produce an
-          answer, the controls on who can change those rules, and the delivery path to production.
+          I decide, with leaders and the teams who will use it, what AI is worth building; then I
+          own the architecture and the path to production. That covers the data underneath, the
+          rules and models that produce an answer, the controls on who can change them, and the
+          templates that let other teams deliver the same way.
         </p>
         <p class="body">
           I came to software from experimental physics, and I still work like an experimentalist.
@@ -101,7 +103,7 @@ const range = [
     </section>
 
     <section class="block" aria-labelledby="topics">
-      <h2 id="topics">Talk to me about</h2>
+      <h2 id="topics">Where I help a program</h2>
       <div class="grid grid-2">
         {topics.map((t) => (
           <div class="card topic">

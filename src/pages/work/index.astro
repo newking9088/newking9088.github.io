@@ -4,14 +4,15 @@ import Base from "../../layouts/Base.astro";
 import WorkCard from "../../components/WorkCard.astro";
 
 const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
-const [first, ...rest] = work;
+const [first, ...rest] = work.filter((w) => w.data.tier === "selected");
+const handsOn = work.filter((w) => w.data.tier === "hands-on");
 ---
-<Base title="Work" description="Case studies in AI decision systems, data pipelines, voice agents and model evaluation.">
+<Base title="Work" description="How I lead AI programs, and case studies in governed AI architecture, agentic systems and hands-on engineering.">
   <div class="container">
     <header class="page-head">
       <p class="eyebrow">Work</p>
       <h1>Case studies</h1>
-      <p class="lede">Each one covers the problem, the design and the decisions behind it. Work I cannot share is described as a pattern, without its system, data or users.</p>
+      <p class="lede">Each one covers the problem, the design and the decisions behind it. Work I cannot share is described as a pattern, without its program, system, data or users.</p>
     </header>
 
     <div class="grid">
@@ -22,6 +23,16 @@ const [first, ...rest] = work;
         <WorkCard href={`/work/${w.id}/`} title={w.data.title} summary={w.data.summary} outcome={w.data.outcomes[0]} tags={w.data.stack} />
       ))}
     </div>
+
+    <section class="hands-on">
+      <h2>Hands-on range</h2>
+      <p class="muted">Hands-on projects that keep me close to the tools my teams use.</p>
+      <div class="grid grid-2">
+        {handsOn.map((w) => (
+          <WorkCard href={`/work/${w.id}/`} title={w.data.title} summary={w.data.summary} outcome={w.data.outcomes[0]} tags={w.data.stack} />
+        ))}
+      </div>
+    </section>
 
     <section class="earlier">
       <h2>Earlier projects</h2>
@@ -41,6 +52,9 @@ const [first, ...rest] = work;
 
 <style>
   .rest { margin-top: var(--space-4); }
+  .hands-on { margin-top: var(--space-8); }
+  .hands-on h2 { font-size: var(--step-2); }
+  .hands-on .muted { margin-bottom: var(--space-4); }
   .earlier { margin-top: var(--space-8); }
   .earlier h2 { font-size: var(--step-2); }
   .earlier ul { padding-left: 1.25rem; color: var(--text-muted); max-width: var(--measure); }

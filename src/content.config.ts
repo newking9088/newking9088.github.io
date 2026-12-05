@@ -13,6 +13,8 @@ const work = defineCollection({
     outcomes: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     repo: z.string().url().optional(),
     featured: z.boolean().default(false),
+    tier: z.enum(["selected", "hands-on"]).default("selected"),
+    cta: z.string().optional(),
   }),
 });
 

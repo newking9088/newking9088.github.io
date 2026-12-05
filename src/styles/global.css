@@ -149,6 +149,8 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--code-bg); p
 .grid { display: grid; gap: var(--space-4); }
 @media (min-width: 720px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 960px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 720px) and (max-width: 959px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 560px) and (max-width: 959px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .card {

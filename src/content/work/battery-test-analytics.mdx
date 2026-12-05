@@ -2,8 +2,9 @@
 title: Battery test analytics and early-failure detection
 summary: Automated analysis of battery test data on AWS, and a model that flags cells likely to fail early in their test life.
 order: 7
-role: Designer and builder
-stack: [AWS, Redshift, QuickSight, Grafana, Python, Machine learning]
+tier: hands-on
+role: Analytics and modeling, with the test engineering team
+stack: [AWS, Redshift, QuickSight, Python, XGBoost, scikit-learn]
 outcomes:
   - { value: "40 h to 2 h", label: "weekly analysis effort" }
   - { value: "$500K", label: "a year in reduced testing costs" }
@@ -19,13 +20,16 @@ were found only late in their test life.
 
 ## Design
 
-- **Automated analysis on AWS,** built on Redshift with QuickSight and Grafana
+- **Automated analysis on AWS,** built on Redshift with QuickSight
   dashboards.
 - **Early-failure detection** that identifies failing cells within their
   first 100 test cycles.
+- **Battery-life prediction** with an ensemble of XGBoost, random forest and
+  SVM models.
 
 ## Outcome
 
 - Weekly analysis effort fell from 40 hours to 2, saving $85K a year.
+- Battery-life prediction accuracy rose from 79% to 89%.
 - Detecting failures within the first 100 cycles reduced testing costs by
   $500K a year.

@@ -2,9 +2,9 @@ export const site = {
   name: "Nawaraj Paudel",
   title: "Nawaraj Paudel, PhD",
   role: "Senior Principal AI/ML Engineer",
-  tagline: "Architecture for AI decision systems: governed data, grounded models and production delivery.",
+  tagline: "I take AI from an executive question to a governed production system.",
   description:
-    "Nawaraj Paudel designs AI decision-support systems: governed data, grounded models, controlled rule changes and production delivery.",
+    "Nawaraj Paudel leads AI decision-support programs from problem framing to production: governed data, grounded models and delivery adopted across teams.",
   email: "newking9088@gmail.com",
   linkedin: "https://www.linkedin.com/in/nawarajpaudel",
   github: "https://github.com/newking9088",

@@ -1,11 +1,12 @@
 ---
 title: Insurance verification voice agent
-summary: An autonomous voice agent that holds the insurance eligibility call, transcribes it and extracts the benefits data a front desk needs.
+summary: An autonomous voice agent that places the insurance eligibility call, holds the conversation and extracts the benefits data a front desk needs.
 order: 4
 role: Team lead, team of five
-stack: [Gemini, Speech-to-text, Text-to-speech, Python]
+stack: [Gemini, Whisper, Coqui TTS, FAISS, PostgreSQL, Python]
 outcomes:
   - { value: "10 min", label: "saved per verification" }
+  - { value: "4-6 h", label: "of manual front-desk work removed daily" }
 repo: https://github.com/newking9088/dental_office_ai_agent
 ---
 
@@ -16,14 +17,16 @@ and errors in that step lead to denied claims.
 
 ## Design
 
-The agent combines Gemini language models with speech-to-text and
-text-to-speech. It places the call, follows the verification conversation,
-transcribes it and extracts the benefits into structured data that staff can
-review.
+The agent places the outbound call and holds the verification conversation:
+Whisper transcribes the payer's side, Gemini follows the dialogue, and Coqui
+generates the agent's speech. A FAISS lookup corrects transcription errors
+caused by accents, with a confidence score on each correction. Benefits are
+extracted into structured JSON in PostgreSQL for staff to review.
 
 ## Outcome
 
-Verification time fell by 10 minutes per transaction. I led the five-person
-team that built it.
+Verification time fell by about 10 minutes per transaction, removing 4 to 6
+hours of manual work a day. I led the five-person team that built it with an
+industry partner.
 
 Read the [project write-up](https://nycdatascience.com/blog/student-works/the-smart-solution-to-health-insurance-verification-ai-powered-intelligence/).

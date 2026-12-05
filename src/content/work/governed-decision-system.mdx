@@ -1,14 +1,13 @@
 ---
 title: A governed AI decision system
 summary: How I design a system that tells engineers which option to use and why, when the source data is incomplete, the evidence is spread across systems and every answer has to be traceable.
-order: 1
-featured: true
+order: 2
 role: Architect and engineering lead
 stack: [Lakehouse pipelines, Versioned decision tables, Open-weight LLM, React, FastAPI, Kubernetes, GitOps]
 outcomes:
   - { value: "1", label: "rule engine for pipeline and application" }
   - { value: "2 people", label: "on every rule change: author and approver" }
-  - { value: "10+", label: "domains the design is built to carry" }
+  - { value: "0", label: "recorded decisions written by a model" }
 ---
 import ArchitectureExplorer from "../../components/ArchitectureExplorer.tsx";
 
@@ -36,8 +35,8 @@ why. Answering it well is harder than it looks.
   guessed, defaulted to "no", or borrowed from a similar record.
 - **One answer everywhere.** The search screen, an exported review and the
   assistant must agree, because engineers compare them.
-- **More domains than the first one.** The first release covered two domains.
-  The design assumes ten or more, added without touching shared code.
+- **More domains than the first one.** The design assumes many domains,
+  added without touching shared code.
 - **Auditable by construction.** An auditor should not need a separate process
   to learn who changed a rule, why, and what it moved.
 
