@@ -1,0 +1,109 @@
+---
+title: From a request to a workable solution
+summary: "How I handle AI requests from leaders and business teams: decide what is worth building, fix the data first, ship a small version that earns trust, and expand only on demand."
+order: 2
+role: Architect and technical advisor to business and engineering teams
+stack: [Use-case triage, Data governance, Stakeholder alignment, Scope and ROI, Adoption planning]
+outcomes:
+  - { value: "2", label: "domains first, with a design that carries 10 or more" }
+  - { value: "1 of 2", label: "overlapping data sources retained, to avoid paying twice" }
+---
+
+This is a pattern from my own practice, described without any employer, system
+or vendor. It is the part of the work that decides whether the architecture
+ever matters.
+
+## The pattern
+
+Leaders ask for AI on problems that do not need it, or that cannot justify the
+cost. Many assume AI can answer anything, even when the data behind the
+question is not trustworthy or not ready. Teams that understand the data and
+teams that own the decision see AI differently, and rarely sit in the same
+room.
+
+An architect's first job is not to build. It is to find the smallest thing
+worth building, say what it will not do, and bring those teams to one plan.
+
+## The questions I ask before any build
+
+I put these to executives and to the people who will use the work. Each answer
+commits us to something written down.
+
+| Group | The question | What the answer fixes |
+|---|---|---|
+| **Problem and boundary** | What decision or outcome are we changing, and for whom? What will this do, and what will it deliberately not do? Where is the boundary, and what does it cost to move it? | A one-paragraph problem statement and a list of non-goals, each with a short reason, written before the design. Expanding scope is a new decision: show the demand, the added effort and budget, and the return that covers it. |
+| **Users and the job** | Who is this for, and what kind of user do we expect: a specialist who lives in it daily, or an occasional reviewer? What job are they trying to get done today, and what gets in the way? | A few user types described by their job, built from conversations with real users. Priorities sorted into must do, should do, could do and will not do for the first release. Nice-to-haves are named and parked, not lost. |
+| **What we can deliver** | Given the data, the people and the time we have, what can we commit to now, what is a stretch, and what depends on someone else? | A first release stated as a commitment with clear edges, a stretch list, and named dependencies and owners, usually for data. |
+| **Adoption and return** | How will we know it is used and worth keeping? Who owns it after launch? What would make us stop or retire it? | A named owner and sponsor, one workflow measure (the share of the target work that now runs through the tool, not logins), expansion triggers and stop criteria, training, a feedback loop, and a plan to retire what goes unused. Nothing ships as a shiny tool that is built and forgotten. |
+
+## A triage before any model
+
+Some requests need a rule, a report or a process change. A short screen keeps
+the conversation honest and keeps AI for the work that earns it.
+
+| If the answer is | Then |
+|---|---|
+| The outcome changes no decision | Do not build |
+| A rule, report or process change would do the job | Do that instead |
+| The data is not owned, current or traceable | Fix the data first, then revisit |
+| It changes a decision, the data is ready, and it pays back, but the cost of a wrong answer is high | Pilot with human review and stop criteria |
+| It changes a decision, the data is ready, and it pays back | Build the first release |
+
+I also ask what happens when the output is wrong. The higher that cost, the
+more review the design needs before it reaches anyone.
+
+## Start with a workable solution
+
+I do not build everything first. On one program I began with two domains. Before
+adding more, I talked through the problems the teams already felt: manual risk
+dependencies, and data that lived in silos and could not be trusted for
+anything automated.
+
+The first release was a deliberate, workable version that showed the
+potential return and the benefits to the people who would use it. That earned
+stakeholder support. Then I took requests from users to decide what to add,
+one domain at a time. The design carries ten or more, but each addition has to
+show demand and a cost the return covers.
+
+## Data readiness comes before models
+
+I recommended a governance model that answered the data problem directly:
+
+- Named owners for each dataset, with decision rights.
+- One contract for what each layer holds, so every domain follows it.
+- A steward worklist for repairs that need a decision, so problems are fixed
+  where they start.
+- Pipelines and architecture built so other programs and organizations can
+  reuse the same data instead of copying it.
+
+## Winning trust and bringing teams together
+
+Most of the work is conversation. I worked with the teams who understand the
+data and those who hold the decisions, and with people who have very different
+views of what AI can do. The shared definitions, the recorded decisions and
+the clear approvers made it possible to move together without anyone feeling
+overruled.
+
+## Advising on sources and cost
+
+Two overlapping data sources were in play. I compared what each added and
+recommended keeping one, so the organization stopped paying for both while
+losing nothing it needed.
+
+## Scope discipline
+
+For the first release I write two short lists and keep them visible.
+
+- **In scope:** the problem statement, the user types, the must-do items.
+- **Out of scope, with a reason:** each parked item, and what would have to be
+  true to bring it in.
+
+When someone asks to expand, the question is not whether it is possible. It is
+whether the demand, the effort and the budget justify it now, and what the
+best balance is.
+
+## What I would tell an executive
+
+- Ask for the decision you want to change, not the technology.
+- Pilot with a clear owner, a measure and a stop rule.
+- Fund the data. It decides whether anything else works.
