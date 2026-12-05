@@ -223,7 +223,6 @@ export default function ArchitectureExplorer() {
         .ax-tab:hover { color: var(--text); border-color: var(--border-strong); }
         .ax-tab[aria-selected="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
         :root[data-theme="dark"] .ax-tab[aria-selected="true"] { color: #0d1117; }
-        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ax-tab[aria-selected="true"] { color: #0d1117; } }
         .ax-body { display: grid; gap: 0; }
         @media (min-width: 960px) { .ax-body { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); } }
         .ax-diagram { display: block; width: 100%; padding: 20px; }

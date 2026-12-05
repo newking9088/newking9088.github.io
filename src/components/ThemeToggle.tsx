@@ -5,7 +5,7 @@ type Theme = "light" | "dark";
 function currentTheme(): Theme {
   const set = document.documentElement.getAttribute("data-theme");
   if (set === "light" || set === "dark") return set;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export default function ThemeToggle() {
