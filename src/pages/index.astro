@@ -1,0 +1,210 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import FlowMotif from "../components/FlowMotif.astro";
+import WorkCard from "../components/WorkCard.astro";
+import { site } from "../site";
+
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const featured = work.find((w) => w.data.featured)!;
+const others = work.filter((w) => !w.data.featured).slice(0, 4);
+const writing = (await getCollection("writing")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const stats = [
+  { value: "15", label: "person AI team led at PwC" },
+  { value: "4", label: "S&P 500 financial institutions served" },
+  { value: "1,000s", label: "users on systems I architect" },
+  { value: "PhD", label: "Physics, Florida State University" },
+];
+
+const positions = [
+  {
+    title: "Data before models",
+    body: "Most enterprise AI failures are data failures that show up in the model. I make data correct and traceable first, and keep missing data missing.",
+  },
+  {
+    title: "Models explain, code decides",
+    body: "A model is chosen by evaluation on its task. It plans and explains; ordinary code queries governed data and owns every recorded decision.",
+  },
+  {
+    title: "Rules get the controls code gets",
+    body: "A named author, an independent approver, impact analysis before approval, and an audit trail that cannot be edited.",
+  },
+  {
+    title: "Built to outlast the first use case",
+    body: "Clear contracts between components, one home for each concern, and templates that let other teams deliver the same way.",
+  },
+];
+
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.role}</p>
+        <h1>I design AI systems that engineers can check.</h1>
+        <p class="lede">
+          Decision-support architecture from the data up: governed pipelines, grounded
+          models, controlled rule changes and production delivery. Today at Northrop
+          Grumman; before that, leading a 15-person AI team at PwC.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="/work/governed-decision-system/">See the flagship design</a>
+          <a class="btn" href="/writing/">Read my writing</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <FlowMotif />
+      </div>
+    </div>
+  </section>
+
+  <section class="container stats-wrap" aria-label="At a glance">
+    <div class="grid grid-4">
+      {stats.map((s) => (
+        <div class="card stat">
+          <div class="rule" aria-hidden="true"></div>
+          <p class="stat-value">{s.value}</p>
+          <p class="stat-label">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="positions">
+    <div class="section-head">
+      <h2 id="positions">Positions I hold as an architect</h2>
+    </div>
+    <ol class="grid grid-2 positions">
+      {positions.map((p, i) => (
+        <li class="card">
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section container" aria-labelledby="featured">
+    <div class="section-head">
+      <h2 id="featured">Featured design</h2>
+      <a href="/work/">All work &rarr;</a>
+    </div>
+    <a class="card feature" href={`/work/${featured.id}/`}>
+      <div class="feature-copy">
+        <p class="eyebrow">Case study</p>
+        <h3>{featured.data.title}</h3>
+        <p>{featured.data.summary}</p>
+        <ul class="tags">{featured.data.stack.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+        <span class="arrow-link">Explore the architecture <span aria-hidden="true">&rarr;</span></span>
+      </div>
+      <dl class="feature-stats">
+        {featured.data.outcomes.map((o) => (
+          <div><dt>{o.value}</dt><dd>{o.label}</dd></div>
+        ))}
+      </dl>
+    </a>
+  </section>
+
+  <section class="section container" aria-labelledby="selected">
+    <div class="section-head">
+      <h2 id="selected">Selected work</h2>
+    </div>
+    <div class="grid grid-2">
+      {others.map((w) => (
+        <WorkCard
+          href={`/work/${w.id}/`}
+          title={w.data.title}
+          summary={w.data.summary}
+          outcome={w.data.outcomes[0]}
+          tags={w.data.stack}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="writing">
+    <div class="section-head">
+      <h2 id="writing">Writing</h2>
+      <a href="/writing/">All writing &rarr;</a>
+    </div>
+    <ul class="posts">
+      {writing.map((p) => (
+        <li>
+          <a href={`/writing/${p.id}/`}>
+            <span class="post-title">{p.data.title}</span>
+            <span class="post-summary">{p.data.summary}</span>
+          </a>
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container">
+    <div class="contact card">
+      <div>
+        <h2>Talk about AI architecture</h2>
+        <p class="muted">Agentic systems, governed data foundations, and taking AI from prototype to production.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: var(--space-7) 0 var(--space-6); border-bottom: 1px solid var(--border);
+    background: radial-gradient(1200px 400px at 80% -10%, var(--accent-soft), transparent 70%); }
+  .hero-grid { display: grid; gap: var(--space-6); align-items: center; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); padding-top: var(--space-5); padding-bottom: var(--space-5); } }
+  .hero h1 { max-width: 16ch; margin-bottom: var(--space-5); }
+  .hero .lede { margin-bottom: var(--space-6); }
+  .hero-art { max-width: 520px; width: 100%; justify-self: center; }
+  @media (max-width: 899px) { .hero-art { max-width: 420px; } }
+
+  .cta { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    font-weight: 550; font-size: 0.9375rem; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--text-faint); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.primary:hover { opacity: 0.9; }
+
+  .stats-wrap { padding-top: var(--space-6); }
+  .stat { padding: var(--space-5); }
+  .stat p { margin: 0; }
+  .stat .stat-value { margin-top: var(--space-4); color: var(--text); }
+
+  .positions { list-style: none; padding: 0; margin: 0; }
+  .positions .num { font-family: var(--mono); font-size: var(--step--1); color: var(--accent); font-weight: 600; display: block; margin-bottom: var(--space-3); }
+
+  .feature { display: grid; gap: var(--space-6); padding: var(--space-6); }
+  @media (min-width: 900px) { .feature { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; } }
+  .feature h3 { font-size: var(--step-3); }
+  .feature-copy p { font-size: var(--step-1); }
+  .feature-stats { margin: 0; display: grid; gap: var(--space-4); }
+  .feature-stats div { border-left: 3px solid var(--accent); padding-left: var(--space-4); }
+  .feature-stats dt { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+  .feature-stats dd { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--step--1); }
+
+  .posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .posts li { display: flex; justify-content: space-between; gap: var(--space-5); padding: var(--space-5) 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+  .posts a { text-decoration: none; color: inherit; display: grid; gap: var(--space-1); max-width: 70ch; }
+  .post-title { font-weight: 600; font-size: var(--step-1); color: var(--text); }
+  .posts a:hover .post-title { color: var(--accent); }
+  .post-summary { color: var(--text-muted); }
+  .posts time { color: var(--text-faint); font-size: var(--step--1); white-space: nowrap; }
+  @media (max-width: 639px) { .posts li { flex-direction: column; gap: var(--space-2); } }
+
+  .contact { display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); flex-wrap: wrap; padding: var(--space-6);
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface) 60%); }
+  .contact h2 { margin-bottom: var(--space-2); font-size: var(--step-2); }
+  .contact p { margin: 0; }
+</style>

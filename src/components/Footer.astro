@@ -1,0 +1,32 @@
+---
+import { site } from "../site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <div>
+      <p class="name">{site.title}</p>
+      <p class="muted small">{site.role}</p>
+    </div>
+    <ul class="links">
+      <li><a href={`mailto:${site.email}`}>Email</a></li>
+      <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={site.github} rel="me">GitHub</a></li>
+      <li><a href={site.orcid} rel="me">ORCID</a></li>
+    </ul>
+  </div>
+  <div class="container">
+    <p class="muted small copy">&copy; {year} {site.name}. Views here are my own.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--space-8); border-top: 1px solid var(--border); padding: var(--space-6) 0 var(--space-5); background: var(--bg-subtle); }
+  .inner { display: flex; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; align-items: flex-start; }
+  .name { font-weight: 600; margin: 0; }
+  .small { font-size: var(--step--1); margin: 0; }
+  .links { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+  .links a { color: var(--text-muted); text-decoration: none; font-size: var(--step--1); font-weight: 500; }
+  .links a:hover { color: var(--text); text-decoration: underline; }
+  .copy { margin-top: var(--space-5); }
+</style>

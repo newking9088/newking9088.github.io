@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+
+const papers = [
+  {
+    role: "First author",
+    title: "Influence of Nb alloying on Nb recrystallization and the upper critical field of Nb₃Sn",
+    venue: "Physical Review Materials 8, 084801",
+    year: "2024",
+    links: [{ label: "Paper", href: "https://doi.org/10.1103/PhysRevMaterials.8.084801" }],
+  },
+  {
+    role: "Co-author",
+    title: "Ta, Ti and Hf effects on Nb₃Sn high-field performance",
+    venue: "Superconductor Science and Technology 32, 124003",
+    year: "2019",
+    links: [{ label: "arXiv", href: "https://arxiv.org/abs/1908.07548" }],
+  },
+];
+---
+<Base title="Research" description="PhD research in physics at Florida State University and the National High Magnetic Field Laboratory.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Research</p>
+      <h1>Physics before software</h1>
+      <p class="lede">
+        My PhD in physics at Florida State University studied superconducting materials. At the
+        National High Magnetic Field Laboratory I led a deep-learning computer-vision effort on
+        electron microscope images, funded by the U.S. Department of Energy.
+      </p>
+    </header>
+
+    <h2 class="h">Publications</h2>
+    <ul class="papers">
+      {papers.map((p) => (
+        <li class="card">
+          <p class="eyebrow">{p.role} · {p.year}</p>
+          <h3>{p.title}</h3>
+          <p><em>{p.venue}</em> ({p.year})</p>
+          <p class="links">{p.links.map((l) => <a href={l.href}>{l.label} <span aria-hidden="true">&rarr;</span></a>)}</p>
+        </li>
+      ))}
+    </ul>
+
+    <section class="carry">
+      <h2 class="h">What carried over</h2>
+      <div class="prose">
+        <p>
+          Experimental physics teaches you to distrust a clean result until you know how it was
+          measured. I bring the same habit to AI systems: know where every number came from,
+          keep the uncertainty visible, and change one variable at a time when comparing models.
+        </p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .h { font-size: var(--step-2); }
+  .papers { list-style: none; padding: 0; margin: 0 0 var(--space-7); display: grid; gap: var(--space-4); max-width: 860px; }
+  .papers h3 { font-size: var(--step-1); }
+  .papers p { margin: 0 0 var(--space-2); }
+  .papers .eyebrow { margin-bottom: var(--space-2); }
+  .links a { font-weight: 550; font-size: var(--step--1); text-decoration: none; }
+</style>

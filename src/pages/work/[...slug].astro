@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: work[(i + 1) % work.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} type="article">
+  <article class="container">
+    <header class="page-head">
+      <p class="eyebrow"><a href="/work/">Work</a></p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>{d.role}</dd></div>
+        <div><dt>Stack</dt><dd>{d.stack.join(", ")}</dd></div>
+        {d.repo && <div><dt>Code</dt><dd><a href={d.repo}>Repository</a></dd></div>}
+      </dl>
+      {d.outcomes.length > 0 && (
+        <div class="outcomes">
+          {d.outcomes.map((o) => (
+            <div class="card"><div class="rule" aria-hidden="true"></div><p class="stat-value">{o.value}</p><p class="stat-label">{o.label}</p></div>
+          ))}
+        </div>
+      )}
+    </header>
+    <div class={`prose ${entry.data.featured ? "wide" : ""}`}>
+      <Content />
+    </div>
+    <nav class="next" aria-label="Next case study">
+      <a class="card" href={`/work/${next.id}/`}>
+        <span class="muted small">Next case study</span>
+        <span class="next-title">{next.data.title} <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .meta { display: grid; gap: var(--space-3); margin: var(--space-5) 0 0; max-width: var(--measure); }
+  .meta div { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-3); }
+  .meta dt { color: var(--text-faint); font-size: var(--step--1); font-weight: 600; padding-top: 0.1rem; }
+  .meta dd { margin: 0; color: var(--text-muted); }
+  .outcomes { display: grid; gap: var(--space-4); margin-top: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .outcomes p { margin: 0; }
+  .wide { max-width: none; }
+  .wide > :global(p), .wide > :global(ul), .wide > :global(h2), .wide > :global(h3) { max-width: var(--measure); }
+  .next { margin-top: var(--space-8); }
+  .next a { display: grid; gap: var(--space-1); }
+  .small { font-size: var(--step--1); }
+  .next-title { font-weight: 600; font-size: var(--step-1); }
+  .next a:hover .next-title { color: var(--accent); }
+</style>

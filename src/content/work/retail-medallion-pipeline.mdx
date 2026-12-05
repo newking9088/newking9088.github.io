@@ -1,0 +1,39 @@
+---
+title: Retail medallion pipeline on Databricks
+summary: Bronze, silver and gold layers that turn raw transactional data into query-ready marts, with data-quality rules and change-data capture built in.
+order: 2
+role: Designer and builder
+stack: [Databricks, Delta Lake, Unity Catalog, Streaming tables, PySpark]
+outcomes:
+  - { value: "43M+", label: "records in one orchestrated job" }
+  - { value: "17", label: "data-quality expectations" }
+repo: https://github.com/newking9088/retail-medallion-pipeline-databricks
+---
+
+## The problem
+
+Analysts need trusted, query-ready tables, but the raw transactional data
+arrives as eight separate source tables with no guarantees about quality or
+change history.
+
+## Design
+
+| Layer | What happens |
+|---|---|
+| **Bronze** | Append-only streaming ingestion from the eight sources, with audit columns recording when and from where each row arrived |
+| **Silver** | Seventeen data-quality expectations, and change-data capture that keeps the current state of each record (SCD Type 1) |
+| **Gold** | Revenue, customer and product marts shaped for the questions analysts ask |
+
+The whole flow runs as one multi-task job, so a failed stage stops the stages
+that depend on it instead of publishing partial results.
+
+## Why it matters
+
+The same layered pattern, with quality rules at the boundary and a single
+orchestrated job, is how I structure larger enterprise pipelines. This project
+shows it end to end on public data.
+
+## Outcome
+
+More than 43 million records processed as one orchestrated, multi-task job on
+Delta Lake and Unity Catalog.

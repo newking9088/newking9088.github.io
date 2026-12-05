@@ -1,0 +1,52 @@
+---
+import { nav, site } from "../site";
+import ThemeToggle from "./ThemeToggle";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+      <span class="mark" aria-hidden="true"></span>
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <ThemeToggle client:load />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; gap: var(--space-4); min-height: 60px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 650; color: var(--text); text-decoration: none; letter-spacing: -0.01em; margin-right: auto; }
+  .mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  nav ul { display: flex; gap: var(--space-1); list-style: none; margin: 0; padding: 0; }
+  nav a {
+    display: inline-block; padding: 0.4rem 0.7rem; border-radius: var(--radius-sm);
+    color: var(--text-muted); text-decoration: none; font-size: 0.9375rem; font-weight: 500;
+  }
+  nav a:hover { color: var(--text); background: var(--bg-subtle); }
+  nav a[aria-current="page"] { color: var(--text); background: var(--bg-subtle); }
+  @media (max-width: 639px) {
+    .bar { padding-top: var(--space-2); padding-bottom: var(--space-2); row-gap: var(--space-1); }
+    nav { order: 3; width: 100%; margin-left: -0.7rem; }
+  }
+</style>

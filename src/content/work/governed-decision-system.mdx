@@ -1,0 +1,84 @@
+---
+title: A governed AI decision system
+summary: How I design a system that tells engineers which option to use and why, when the source data is incomplete, the evidence is spread across systems and every answer has to be traceable.
+order: 1
+featured: true
+role: Architect and engineering lead
+stack: [Lakehouse pipelines, Versioned decision tables, Open-weight LLM, React, FastAPI, Kubernetes, GitOps]
+outcomes:
+  - { value: "1", label: "rule engine for pipeline and application" }
+  - { value: "2 people", label: "on every rule change: author and approver" }
+  - { value: "10+", label: "domains the design is built to carry" }
+---
+import ArchitectureExplorer from "../../components/ArchitectureExplorer.tsx";
+
+The design below is a pattern I use for enterprise decision support. It
+describes how the system works, not any particular deployment, its data or its
+users.
+
+## The problem
+
+Engineers ask one question many times a day: which option should I use, and
+why. Answering it well is harder than it looks.
+
+- The system of record is incomplete and in places wrong. It is also owned by
+  another team, so it cannot simply be corrected in place.
+- The evidence that an option is a good choice, such as how widely it is
+  already used and whether it can be bought, lives in other systems.
+- The rules that turn evidence into a recommendation change, and each change
+  moves real decisions. Someone has to be accountable for it.
+- People now expect to ask in plain language. A model that answers from memory
+  instead of from the data is worse than no assistant at all.
+
+## Constraints I designed for
+
+- **Unknown stays unknown.** A missing value is shown as missing. It is never
+  guessed, defaulted to "no", or borrowed from a similar record.
+- **One answer everywhere.** The search screen, an exported review and the
+  assistant must agree, because engineers compare them.
+- **More domains than the first one.** The first release covered two domains.
+  The design assumes ten or more, added without touching shared code.
+- **Auditable by construction.** An auditor should not need a separate process
+  to learn who changed a rule, why, and what it moved.
+
+## Architecture
+
+Select a layer to see what it does, what it guarantees and how it behaves when
+something goes wrong.
+
+<ArchitectureExplorer client:visible />
+
+## Decisions and why
+
+| Decision | Instead of | Why |
+|---|---|---|
+| Compute decisions in the pipeline and store them with the data | Computing them at request time | Queries stay fast, and the screen shows exactly what the data holds |
+| One rule engine, on versioned decision tables, imported by both pipeline and application | Two implementations kept in step by tests | A result cannot differ between the two, because there is only one |
+| Rule changes as an append-only event log | A mutable rules table | The audit trail exists by construction, and concurrent writers never conflict |
+| Pin every read to a data version; publish only after validation | Reading the latest table | No half-published or mixed state is ever served, and rollback is a pointer move |
+| The model turns language into a structured query; code runs it | Letting the model write SQL | Answers stay inside governed fields, field-level access control still applies, and every decision has an owner |
+| Repairs that need judgment go to a data steward | Silent automated fixes | The source owner learns what is wrong, with evidence, and can correct it at the source |
+| Domains plug in as modules with their own vocabulary and rules | Domain-specific branches in shared code | Adding a domain is configuration and knowledge, not a code change across the system |
+
+## How it scales across teams
+
+Most of the leverage is in the contracts, not the components.
+
+- **A column contract is the schema.** Every layer's columns are declared once,
+  with their kind. A new column is added in one place, and every domain's
+  tables follow it.
+- **One registry drives delivery.** Components, images and the paths that
+  trigger their builds are declared in a single file. CI derives everything
+  else from it, so a new service does not need a new pipeline.
+- **The backend and the pipeline never import each other.** Both depend on one
+  shared package for contracts and the rule engine. Teams can change either
+  side without breaking the other.
+- **Knowledge has one home.** Verified facts live in reviewed, versioned files
+  with their citations, and ship with each release. Nothing in production reads
+  a document or the web at request time.
+
+## What I would tell another architect
+
+Spend the first month on the data contract and the publication path. The
+model, the interface and the rules are easier to change later than the promise
+that what you serve is complete, current and traceable.

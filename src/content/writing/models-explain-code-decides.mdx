@@ -1,0 +1,92 @@
+---
+title: Models explain, code decides
+summary: Where the boundary sits between a language model and the rest of an enterprise decision system, and why I draw it at the point where something gets recorded.
+date: 2026-12-05
+tags: [Architecture, LLM systems, Governance]
+---
+
+Every team that puts a language model in front of enterprise data has to
+decide what the model is allowed to do. The usual answer is "whatever works in
+the demo." The model writes SQL, picks the records, fills a gap from what it
+knows, and produces something that reads well. Then a user compares the answer
+with the screen beside it, and the two disagree.
+
+I draw the line at one place: the model may plan and explain, but code makes
+every decision that gets recorded or acted on.
+
+## What the model does
+
+A language model is very good at two jobs that are hard for ordinary code.
+
+The first is turning a request into structure. "Which of these are still
+purchasable and already used by other teams?" becomes a query plan: which
+fields to filter, which comparison, which sort. The model is choosing from a
+vocabulary I gave it. It is not inventing columns or reaching into tables it
+was not shown.
+
+The second is explaining a result. Given the rows that came back and the
+evidence attached to them, the model can write a clear paragraph about why one
+option ranks above another, and say plainly what the data does not cover.
+
+Both jobs are about language. Neither requires the model to be right about the
+world.
+
+## What code does
+
+Code runs the query. It applies the same predicates, the same ranking and the
+same counting rules that the search screen uses, against the same published
+snapshot. Field-level access control applies, because the query is executed by
+the service that enforces it, not by a model holding a connection string.
+
+Code also owns anything that persists: a classification, a tier, a rule
+change, a record of who approved what. These are decisions someone will be
+asked about later. They need an owner who can be named, and a path that can be
+replayed.
+
+## Why the boundary sits there
+
+Three things go wrong when a model crosses it.
+
+**Answers drift from the system of record.** If the model writes its own
+query, it will eventually write a slightly different one from the screen.
+Engineers notice. Once they find one disagreement, they stop trusting both.
+
+**Access control leaks.** A model with a database connection sees what the
+connection sees. A model that hands a structured plan to a service sees only
+what that service would show the caller.
+
+**Accountability disappears.** If a model decides that a record belongs in a
+category, there is no reviewer, no approver and no rule to point to. The
+decision cannot be explained except by running the model again and hoping for
+the same output.
+
+## What this costs
+
+It costs some flexibility. The model can only ask for what the query contract
+expresses, so a question that needs a new kind of filter waits for the
+contract to grow. I think that is the right trade. A missing capability is
+visible and can be planned. A wrong answer that reads well is invisible until
+it is expensive.
+
+It also costs a second step on most turns: one call to plan, one to explain.
+For the common case, where the user asks about a record already on screen and
+that record carries every field the question needs, the planning step can be
+skipped and the answer written directly from the row.
+
+## What to measure
+
+If you adopt this boundary, measure the things it is meant to protect.
+
+- **Parity.** The same question asked through the screen and through the
+  assistant should return the same records and the same counts. Keep a test
+  that proves it.
+- **Refusals.** Track how often the assistant says the data cannot answer.
+  A rate near zero usually means it is filling gaps.
+- **Latency by route.** Know how many turns skip planning, how long planning
+  takes and how long the first token takes. Capacity planning depends on it.
+
+## The short version
+
+Let the model do language. Let code do decisions. Put the line where something
+gets written down, and you will be able to explain every answer the system
+gives.

@@ -1,0 +1,76 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../site";
+
+const range = [
+  { area: "AI systems", items: ["LLM tool calling", "Model Context Protocol", "Multi-agent orchestration", "LangGraph", "Retrieval", "Model evaluation", "Open-weight model serving"] },
+  { area: "Data platforms", items: ["Databricks", "Spark", "Delta Lake", "Unity Catalog", "Snowflake", "Redshift", "PostgreSQL", "Redis"] },
+  { area: "Delivery", items: ["Kubernetes", "OpenShift", "Helm", "Argo CD", "GitHub Actions", "Terraform", "AWS", "Azure"] },
+  { area: "Software", items: ["Python", "TypeScript", "React", "FastAPI", "SQL"] },
+  { area: "Machine learning", items: ["PyTorch", "TensorFlow", "scikit-learn", "MLflow"] },
+];
+---
+<Base title="About" description="Background, working range and how to reach Nawaraj Paudel.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">About</p>
+      <h1>{site.title}</h1>
+      <p class="lede">{site.role} at Northrop Grumman.</p>
+    </header>
+
+    <div class="about">
+      <div class="prose">
+        <p>
+          I am responsible for the architecture of AI decision-support systems that engineers rely
+          on to make design choices: the data underneath them, the rules and models that produce an
+          answer, the controls on who can change those rules, and the delivery path to production.
+          The systems I build serve thousands of users.
+        </p>
+        <p>
+          Before Northrop Grumman I led a 15-person AI team at PwC that delivered for four S&amp;P 500
+          financial institutions. Before industry I earned a PhD in physics at Florida State
+          University, where I worked on superconducting materials and led a computer-vision effort
+          at the National High Magnetic Field Laboratory.
+        </p>
+        <p>U.S. citizen. Based in Maryland.</p>
+      </div>
+
+      <aside class="card contact" aria-label="Contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+          <li><a href={site.github}>GitHub</a></li>
+          <li><a href={site.orcid}>ORCID</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="range">
+      <h2>Working range</h2>
+      <dl>
+        {range.map((r) => (
+          <div>
+            <dt>{r.area}</dt>
+            <dd><ul class="tags">{r.items.map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .about { display: grid; gap: var(--space-6); }
+  @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+  .contact h2 { font-size: var(--step-1); }
+  .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); overflow-wrap: anywhere; }
+  .range { margin-top: var(--space-8); }
+  .range h2 { font-size: var(--step-2); }
+  .range dl { margin: 0; display: grid; gap: 0; }
+  .range dl > div { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+  @media (min-width: 720px) { .range dl > div { grid-template-columns: 180px 1fr; align-items: baseline; } }
+  .range dt { font-weight: 600; }
+  .range dd { margin: 0; }
+  .range .tags { margin: 0; }
+</style>

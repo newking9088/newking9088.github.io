@@ -1,0 +1,77 @@
+---
+title: "Unknown stays unknown: missing data in AI systems"
+summary: Why a blank field must never become a "no", a default or a guess, and the handful of rules that keep missing data honest from the pipeline to the answer.
+date: 2026-12-04
+tags: [Data quality, Architecture, Decision systems]
+---
+
+Most failures I have seen in enterprise AI were data failures that surfaced in
+the model. The most common one is small and easy to miss: a value that was
+missing quietly became a value that was wrong.
+
+A blank in a "qualified" column turns into `False`. A missing rating is filled
+from a similar record. An absent column is treated as if every row failed the
+condition. Each of these looks like a cleanup step. Each one changes an
+answer.
+
+## Why it happens
+
+Most tools want a value in every cell. Joins, filters and models handle
+`null` awkwardly, so engineers fill it in to make the pipeline run. The fill
+is chosen to be harmless, and in the first context it usually is. Then the
+column is reused for a decision nobody had in mind, and the harmless default
+becomes a claim.
+
+Language models make it worse. Ask one to complete a record and it will, with
+confidence. The output has the shape of data, and nothing marks it as a guess.
+
+## The rules I use
+
+**A blank is not a "no".** Missing and false are different states, and the
+schema keeps them apart. A rule that requires a property is not met by a
+blank, and it is not failed by one either. The record is reported as needing
+data.
+
+**An absent column meets no condition.** If a source does not carry a field,
+every rule that reads it returns unknown for that source. It does not
+silently pass, and it does not silently fail.
+
+**Nothing is borrowed.** A record's value comes from that record's own
+evidence. It never comes from another record, from a related item's document,
+from a reseller's listing or from a model's summary. Similar is not the same.
+
+**One reading, or a person.** When a value can be repaired and there is
+exactly one way to read it, such as a unit written two ways, the pipeline
+applies the repair and counts it. When there is more than one reading, the
+repair goes to a data steward with the evidence. The steward fixes it at the
+source, so the next build does not need the repair at all.
+
+**Show it.** The interface displays unknown as unknown, with the reason where
+it is known. Users trust a system that says "not recorded" more than one that
+is occasionally and invisibly wrong.
+
+## What it costs
+
+Honest data looks worse at first. Coverage numbers fall, because guessed values
+no longer count. Some rules return "needs data" for a large share of records,
+and stakeholders ask why the old report looked complete.
+
+That conversation is worth having early. The old report was complete because
+it was guessing. The new one tells you exactly where the gaps are, which
+sources they come from and who can close them. A steward worklist ordered by
+impact is the most useful artifact a data quality program can produce, and you
+only get it by refusing to fill the gaps yourself.
+
+## Where models fit
+
+Models are useful here, but upstream and offline. A model can read a primary
+source and propose a value with a citation, and a person can review it before
+it enters the governed knowledge base. In production the model reads that
+knowledge base like everything else. It does not invent values at request
+time, and when the data is silent the answer says so.
+
+## The short version
+
+Keep three states, not two. Never fill a gap from somewhere else. Repair what
+has one reading, route the rest to the people who own the source, and show
+unknown plainly. The system will look less complete and be far more useful.

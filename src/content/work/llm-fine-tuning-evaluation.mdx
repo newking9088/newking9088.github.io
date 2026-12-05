@@ -1,0 +1,28 @@
+---
+title: LLM fine-tuning, retrieval and evaluation
+summary: Fine-tuning, distillation and retrieval experiments across model families, with methods for evaluating generated output. The groundwork for choosing models on evidence.
+order: 5
+role: Designer and builder
+stack: [Llama-3 8B, BERT, FLAN-T5, Vector database, PyTorch]
+outcomes: []
+repo: https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification
+---
+
+## The question
+
+Which model should a task use? Reputation and benchmark tables do not answer
+it. The answer comes from measuring candidate models on the task itself.
+
+## What the project covers
+
+- **Fine-tuning** Llama-3 8B, BERT and FLAN-T5.
+- **Knowledge distillation** from a larger model into a smaller one.
+- **Retrieval** with a chatbot over a vector database.
+- **Evaluation methods** for generated output, so models can be compared on
+  the same task.
+
+## Why it matters
+
+This is the habit I bring to production work: a model is chosen by an
+evaluation on the task it will do, and the comparison is kept so the choice
+can be revisited when new models arrive.

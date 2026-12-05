@@ -1,0 +1,48 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import WorkCard from "../../components/WorkCard.astro";
+
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+const [first, ...rest] = work;
+---
+<Base title="Work" description="Case studies in AI decision systems, data pipelines, voice agents and model evaluation.">
+  <div class="container">
+    <header class="page-head">
+      <p class="eyebrow">Work</p>
+      <h1>Case studies</h1>
+      <p class="lede">Each one covers the problem, the design and the decisions behind it. Work I cannot share is described as a pattern, without its system, data or users.</p>
+    </header>
+
+    <div class="grid">
+      <WorkCard href={`/work/${first.id}/`} title={first.data.title} summary={first.data.summary} outcome={first.data.outcomes[0]} tags={first.data.stack} />
+    </div>
+    <div class="grid grid-2 rest">
+      {rest.map((w) => (
+        <WorkCard href={`/work/${w.id}/`} title={w.data.title} summary={w.data.summary} outcome={w.data.outcomes[0]} tags={w.data.stack} />
+      ))}
+    </div>
+
+    <section class="earlier">
+      <h2>Earlier projects</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation">Property valuation and recommendation</a>:
+          an ensemble valuation model with a nearest-neighbor recommender.
+        </li>
+        <li>
+          <a href="https://github.com/newking9088/product_recommendation_nlp_roberta_vader">Sentiment-aware product recommendation</a>:
+          a RoBERTa and VADER comparison that improved recommendation accuracy by 17% over rating-based ranking.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .rest { margin-top: var(--space-4); }
+  .earlier { margin-top: var(--space-8); }
+  .earlier h2 { font-size: var(--step-2); }
+  .earlier ul { padding-left: 1.25rem; color: var(--text-muted); max-width: var(--measure); }
+  .earlier li { margin-bottom: var(--space-3); }
+</style>

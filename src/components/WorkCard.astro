@@ -1,0 +1,28 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  summary: string;
+  outcome?: { value: string; label: string };
+  tags?: string[];
+}
+const { href, title, summary, outcome, tags = [] } = Astro.props;
+---
+<a class="card work-card" href={href}>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {outcome && (
+    <p class="outcome"><strong>{outcome.value}</strong> {outcome.label}</p>
+  )}
+  {tags.length > 0 && (
+    <ul class="tags">{tags.slice(0, 4).map((t) => <li>{t}</li>)}</ul>
+  )}
+  <span class="arrow-link">Read the case study <span aria-hidden="true">&rarr;</span></span>
+</a>
+
+<style>
+  .work-card { display: flex; flex-direction: column; height: 100%; }
+  .outcome { margin-top: var(--space-4) !important; color: var(--text) !important; font-size: var(--step--1); }
+  .outcome strong { font-size: var(--step-1); font-weight: 650; letter-spacing: -0.02em; margin-right: 0.25rem; }
+  .arrow-link { margin-top: auto; padding-top: var(--space-4); }
+</style>

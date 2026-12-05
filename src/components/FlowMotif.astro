@@ -1,0 +1,46 @@
+---
+// Decorative data-flow motif used in the hero: sources and knowledge feed a
+// pipeline, which publishes data that the application reads.
+const nodes: Record<string, [number, number, string]> = {
+  s1: [50, 70, "record"],
+  s2: [50, 160, "usage"],
+  s3: [50, 250, "market"],
+  kb: [170, 300, "knowledge"],
+  p: [210, 160, "pipeline"],
+  pub: [330, 160, "published"],
+  app: [440, 160, "app"],
+};
+const edges: [string, string][] = [["s1", "p"], ["s2", "p"], ["s3", "p"], ["kb", "p"], ["p", "pub"], ["pub", "app"]];
+const major = new Set(["p", "pub", "app"]);
+---
+<svg class="motif" viewBox="0 0 490 340" aria-hidden="true">
+  <defs>
+    <pattern id="motif-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.7" />
+    </pattern>
+    <radialGradient id="motif-fade" cx="0.55" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="white" stop-opacity="1" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="motif-mask"><rect width="490" height="340" fill="url(#motif-fade)" /></mask>
+  </defs>
+  <rect width="490" height="340" fill="url(#motif-grid)" mask="url(#motif-mask)" />
+  {edges.map(([a, b]) => (
+    <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} class="edge" />
+  ))}
+  {Object.entries(nodes).map(([k, [x, y, label]]) => (
+    <g>
+      <circle cx={x} cy={y} r={major.has(k) ? 13 : 8} class={major.has(k) ? "node major" : "node"} />
+      <text x={x} y={k === "kb" ? y + 30 : y - 22} class="lbl">{label}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .motif { width: 100%; height: auto; display: block; }
+  .edge { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 6; opacity: 0.8; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+  .node { fill: var(--bg); stroke: var(--text-faint); stroke-width: 2; }
+  .node.major { stroke: var(--accent); }
+  .lbl { font-size: 12px; font-weight: 500; fill: var(--text-muted); text-anchor: middle; letter-spacing: 0.03em; }
+</style>
