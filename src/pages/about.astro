@@ -2,6 +2,40 @@
 import Base from "../layouts/Base.astro";
 import { site } from "../site";
 
+const facts = [
+  { k: "Role", v: "Senior Principal AI/ML Engineer, Northrop Grumman" },
+  { k: "Focus", v: "AI decision systems, governed data, production delivery" },
+  { k: "Education", v: "PhD, Physics, Florida State University" },
+  { k: "Based in", v: "Maryland, U.S. citizen" },
+];
+
+const path = [
+  {
+    org: "Northrop Grumman",
+    title: "Senior Principal AI/ML Engineer",
+    body: "Architecture for AI decision-support platforms, taken from prototype to production for thousands of users. Reusable delivery templates and architecture reviews that let other teams ship the same way.",
+    link: { href: "/work/governed-decision-system/", label: "The design pattern I use" },
+  },
+  {
+    org: "PwC",
+    title: "Led a 15-person AI team",
+    body: "Delivered AI work for four S&P 500 financial institutions.",
+  },
+  {
+    org: "Florida State University and the National High Magnetic Field Laboratory",
+    title: "PhD, Physics",
+    body: "Research on superconducting materials, and a deep-learning computer-vision effort on electron microscope images, funded by the U.S. Department of Energy. Two peer-reviewed papers.",
+    link: { href: "/research/", label: "Research and publications" },
+  },
+];
+
+const topics = [
+  { t: "Architecture reviews", d: "For AI systems headed to production: data contracts, failure behavior, governance and the path to deploy." },
+  { t: "Agentic systems", d: "Tool calling, MCP and multi-agent orchestration, with clear limits on what a model may decide." },
+  { t: "Data foundations for AI", d: "Pipelines that keep missing data honest and every answer traceable to its evidence." },
+  { t: "Prototype to production", d: "Evaluation before rollout, capacity and latency budgets, and GitOps delivery." },
+];
+
 const range = [
   { area: "AI systems", items: ["LLM tool calling", "Model Context Protocol", "Multi-agent orchestration", "LangGraph", "Retrieval", "Model evaluation", "Open-weight model serving"] },
   { area: "Data platforms", items: ["Databricks", "Spark", "Delta Lake", "Unity Catalog", "Snowflake", "Redshift", "PostgreSQL", "Redis"] },
@@ -10,45 +44,78 @@ const range = [
   { area: "Machine learning", items: ["PyTorch", "TensorFlow", "scikit-learn", "MLflow"] },
 ];
 ---
-<Base title="About" description="Background, working range and how to reach Nawaraj Paudel.">
+<Base title="About" description="Background, career path, working range and how to reach Nawaraj Paudel.">
   <div class="container">
-    <header class="page-head">
-      <p class="eyebrow">About</p>
-      <h1>{site.title}</h1>
-      <p class="lede">{site.role} at Northrop Grumman.</p>
-    </header>
-
-    <div class="about">
-      <div class="prose">
-        <p>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">About</p>
+        <h1>I build the parts of AI systems that make them trustworthy.</h1>
+        <p class="lede">
           I am responsible for the architecture of AI decision-support systems that engineers rely
           on to make design choices: the data underneath them, the rules and models that produce an
           answer, the controls on who can change those rules, and the delivery path to production.
-          The systems I build serve thousands of users.
         </p>
-        <p>
-          Before Northrop Grumman I led a 15-person AI team at PwC that delivered for four S&amp;P 500
-          financial institutions. Before industry I earned a PhD in physics at Florida State
-          University, where I worked on superconducting materials and led a computer-vision effort
-          at the National High Magnetic Field Laboratory.
+        <p class="body">
+          I came to software from experimental physics, and I still work like an experimentalist.
+          I want to know where every number came from, I keep uncertainty visible, and I compare
+          models by measuring them on the task, not by reputation.
         </p>
-        <p>U.S. citizen. Based in Maryland.</p>
       </div>
 
-      <aside class="card contact" aria-label="Contact">
-        <h2>Contact</h2>
-        <ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={site.linkedin}>LinkedIn</a></li>
-          <li><a href={site.github}>GitHub</a></li>
-          <li><a href={site.orcid}>ORCID</a></li>
-        </ul>
+      <aside class="card profile" aria-label="Profile">
+        <div class="profile-head">
+          <span class="monogram" aria-hidden="true">NP</span>
+          <div>
+            <p class="profile-name">{site.title}</p>
+            <p class="profile-role">{site.role}</p>
+          </div>
+        </div>
+        <dl class="facts">
+          {facts.map((f) => (
+            <div><dt>{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
+        <div class="actions">
+          <a class="btn primary" href={`mailto:${site.email}`}>Email</a>
+          <a class="btn" href={site.linkedin}>LinkedIn</a>
+          <a class="btn" href={site.github}>GitHub</a>
+          <a class="btn" href={site.orcid}>ORCID</a>
+        </div>
       </aside>
-    </div>
+    </section>
 
-    <section class="range">
-      <h2>Working range</h2>
-      <dl>
+    <section class="block" aria-labelledby="path">
+      <h2 id="path">Path</h2>
+      <ol class="timeline">
+        {path.map((p, i) => (
+          <li>
+            <span class="dot" aria-hidden="true"></span>
+            <p class="when">{i === 0 ? "Now" : i === path.length - 1 ? "Where it started" : "Before"}</p>
+            <h3>{p.title}</h3>
+            <p class="org">{p.org}</p>
+            <p class="desc">{p.body}</p>
+            {p.link && <a class="arrow-link" href={p.link.href}>{p.link.label} <span aria-hidden="true">&rarr;</span></a>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="topics">
+      <h2 id="topics">Talk to me about</h2>
+      <div class="grid grid-2">
+        {topics.map((t) => (
+          <div class="card topic">
+            <div class="rule" aria-hidden="true"></div>
+            <h3>{t.t}</h3>
+            <p>{t.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="range">
+      <h2 id="range">Working range</h2>
+      <dl class="range">
         {range.map((r) => (
           <div>
             <dt>{r.area}</dt>
@@ -61,15 +128,55 @@ const range = [
 </Base>
 
 <style>
-  .about { display: grid; gap: var(--space-6); }
-  @media (min-width: 900px) { .about { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
-  .contact h2 { font-size: var(--step-1); }
-  .contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); overflow-wrap: anywhere; }
-  .range { margin-top: var(--space-8); }
-  .range h2 { font-size: var(--step-2); }
-  .range dl { margin: 0; display: grid; gap: 0; }
-  .range dl > div { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: 1px solid var(--border); }
-  @media (min-width: 720px) { .range dl > div { grid-template-columns: 180px 1fr; align-items: baseline; } }
+  .intro { display: grid; gap: var(--space-6); padding: var(--space-8) 0 0; align-items: start; }
+  @media (min-width: 960px) { .intro { grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-8); } }
+  .intro h1 { max-width: 18ch; margin-bottom: var(--space-5); }
+  .intro .lede { max-width: 62ch; }
+  .body { color: var(--text-muted); max-width: 62ch; }
+
+  .profile { padding: var(--space-5); background: linear-gradient(160deg, var(--accent-soft), var(--surface) 55%); }
+  @media (min-width: 960px) { .profile { position: sticky; top: 5.5rem; } }
+  .profile-head { display: flex; gap: var(--space-4); align-items: center; padding-bottom: var(--space-4); border-bottom: 1px solid var(--border); }
+  .monogram {
+    flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    font-weight: 700; font-size: 1.125rem; letter-spacing: 0.02em;
+  }
+  .profile-name { font-weight: 650; margin: 0; }
+  .profile-role { color: var(--text-muted); font-size: var(--step--1); margin: 0; }
+  .facts { margin: var(--space-4) 0; display: grid; gap: var(--space-3); }
+  .facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-faint); }
+  .facts dd { margin: 2px 0 0; font-size: 0.9375rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 0.9rem; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    font-weight: 550; font-size: 0.875rem; text-decoration: none;
+  }
+  .btn:hover { border-color: var(--text-faint); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .block { margin-top: var(--space-8); }
+  .block > h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; position: relative; max-width: 760px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .timeline li { position: relative; padding: 0 0 var(--space-6) var(--space-6); }
+  .timeline li:last-child { padding-bottom: 0; }
+  .dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .timeline li:first-child .dot { background: var(--accent); }
+  .when { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--space-1); }
+  .timeline h3 { font-size: var(--step-1); margin: 0; }
+  .org { color: var(--text-muted); margin: 2px 0 var(--space-2); font-size: 0.9375rem; }
+  .desc { margin: 0; max-width: 64ch; }
+  .timeline .arrow-link { margin-top: var(--space-2); text-decoration: none; }
+
+  .topic h3 { margin-top: var(--space-4); }
+
+  .range { margin: 0; display: grid; }
+  .range > div { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-top: 1px solid var(--border); }
+  .range > div:last-child { border-bottom: 1px solid var(--border); }
+  @media (min-width: 720px) { .range > div { grid-template-columns: 180px 1fr; align-items: baseline; } }
   .range dt { font-weight: 600; }
   .range dd { margin: 0; }
   .range .tags { margin: 0; }
