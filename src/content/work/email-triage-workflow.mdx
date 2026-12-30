@@ -1,0 +1,44 @@
+---
+title: A support email workflow, built with production concerns in mind
+summary: How I decide what a model may do with untrusted email, test that decision, and run the work from issue to release.
+order: 8
+tier: hands-on
+role: Designer and maintainer
+stack: [LangGraph, FastAPI, Postgres, LangSmith, OpenTelemetry, GitHub Actions]
+outcomes:
+  - { value: "13", label: "decision records, with options and consequences" }
+  - { value: "61% to 100%", label: "of risky test emails held for a person" }
+repo: https://github.com/newking9088/email-triage-agent
+---
+
+This is a personal project that started from LangChain's LangGraph course. All
+its email is fictional, and it does not run as a service for real customers.
+
+## The question
+
+Support email is untrusted text, and a wrong reply about money or account access
+costs more than a slow one. What should a model be allowed to do with it?
+
+## Decisions
+
+| Decision | Instead of | Why |
+|---|---|---|
+| A fixed workflow | An agent that chooses its own tools | The path is visible and testable, and no email can pick an action |
+| A person approves every reply by default | Sending above a confidence score | Model confidence is not reliable enough to decide this |
+| A separate guard screens each email | Better prompts alone | Prompts alone made almost no difference in testing |
+| Check each claim in a reply | One verdict per reply | One good sentence can excuse a bad one |
+
+## What the evidence shows, and what it does not
+
+With automatic sending turned on, the share of risky email held for a person
+went from 61% to 100% over three runs of 30 emails. The emails were written for
+this project, and new attacks can still pass. The claim-by-claim judge is not
+yet validated with a blind test.
+
+## How the work runs
+
+Changes go from an issue to a pull request with required checks, then to a
+versioned release with a container image. Follow one:
+[issue](https://github.com/newking9088/email-triage-agent/issues/27),
+[pull request](https://github.com/newking9088/email-triage-agent/pull/28),
+[release](https://github.com/newking9088/email-triage-agent/releases/tag/v0.1.2).
