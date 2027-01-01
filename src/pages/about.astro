@@ -14,20 +14,29 @@ const path = [
   {
     org: "Northrop Grumman",
     title: "Senior Principal AI/ML Engineer",
-    body: "Lead architect for AI decision-support used by about 1,000 users. Took the first phase from prototype to production in six months, cut bill-of-materials analysis from months to days, and delivered an estimated $5M+ a year in cost savings. My architecture, delivery templates and reviews are now used by 10+ teams across 5+ programs. I also mentor engineers.",
+    body: "Lead architect for AI decision-support used by about 1,000 users. Took the first phase from prototype to production in six months, cut bill-of-materials analysis from months to days, and delivered an estimated $5M+ a year in cost savings. I set architecture standards and the roadmap, brief executives, lead technical design reviews and mentor engineers. More than 10 teams across 5+ programs build on this work.",
     link: { href: "/work/request-to-workable-solution/", label: "How I lead an AI program" },
   },
   {
     org: "PwC",
     title: "Led a 15-person AI team",
-    body: "Delivered AI work for four S&P 500 financial institutions.",
+    body: "Delivered AI work for four S&P 500 financial institutions, led design reviews and mentored the team.",
   },
   {
     org: "Florida State University and the National High Magnetic Field Laboratory",
     title: "PhD, Physics",
-    body: "Research on superconducting materials, and a deep-learning computer-vision effort on electron microscope images, funded by the U.S. Department of Energy. Two peer-reviewed papers.",
+    body: "Research on superconducting materials, and a deep-learning computer-vision effort on electron microscope images, funded by the U.S. Department of Energy. Contributed to a research proposal that was funded. Two peer-reviewed papers.",
     link: { href: "/research/", label: "Research and publications" },
   },
+];
+
+const duties = [
+  { k: "Direction", v: "I set AI architecture standards and the roadmap. More than 10 teams in more than 5 programs build on this work." },
+  { k: "Decisions with leaders", v: "I brief executives on what to build, what to stop, and what each choice costs." },
+  { k: "Design authority", v: "I lead technical design reviews, as I also did at PwC." },
+  { k: "Delivery", v: "I took the first phase of a decision-support system from prototype to production in six months. About 1,000 people use the systems I lead." },
+  { k: "People", v: "I mentor engineers. Before this, I led a 15-person AI team at PwC." },
+  { k: "Scientific rigor", v: "I choose models by measuring them on the task, and I state the limits with the result." },
 ];
 
 const topics = [
@@ -41,6 +50,7 @@ const range = [
   { area: "AI systems", items: ["LLM tool calling", "Model Context Protocol", "Multi-agent orchestration", "LangGraph", "Retrieval", "Model evaluation", "Open-weight model serving"] },
   { area: "Data platforms", items: ["Databricks", "Spark", "Delta Lake", "Unity Catalog", "Snowflake", "Redshift", "PostgreSQL", "Redis"] },
   { area: "Delivery", items: ["Kubernetes", "OpenShift", "Helm", "Argo CD", "GitHub Actions", "Terraform", "AWS", "Azure"] },
+  { area: "Measurement", items: ["Experiment design", "Held-out tests", "Confidence intervals", "Baselines", "Error analysis"] },
   { area: "Software", items: ["Python", "TypeScript", "React", "FastAPI", "SQL"] },
   { area: "Machine learning", items: ["PyTorch", "TensorFlow", "scikit-learn", "MLflow"] },
 ];
@@ -84,6 +94,15 @@ const range = [
           <a class="btn" href={site.orcid}>ORCID</a>
         </div>
       </aside>
+    </section>
+
+    <section class="block" aria-labelledby="duties">
+      <h2 id="duties">What I am responsible for</h2>
+      <dl class="range">
+        {duties.map((d) => (
+          <div><dt>{d.k}</dt><dd>{d.v}</dd></div>
+        ))}
+      </dl>
     </section>
 
     <section class="block" aria-labelledby="path">

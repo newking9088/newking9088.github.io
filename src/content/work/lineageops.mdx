@@ -1,0 +1,67 @@
+---
+title: "LineageOps: is an agent worth its cost?"
+summary: An early warning for parts shortages on an assembly line. Reading supplier messages gave about 9 more days of warning. Fixed code with one model step beat every agent I built.
+order: 4
+role: Designer and maintainer
+stack: [LangChain Deep Agents, Model Context Protocol, Python, OpenTelemetry, LangSmith]
+outcomes:
+  - { value: "9 days", label: "more warning from supplier messages, in simulation" }
+  - { value: "85% vs 68%", label: "of coming stops found: fixed pass against the best agent" }
+  - { value: "4", label: "approaches compared under rules fixed in advance" }
+repo: https://github.com/newking9088/LineageOps-Deep-Agent
+---
+
+This personal project runs on invented data for a commercial product. It uses no
+employer data, and it is not deployed.
+
+## The question
+
+One late part can stop an assembly line. A supplier's message can show a delay
+before the planning system does. Does reading those messages help, and does an
+agent add enough to justify its cost?
+
+## Result 1: the messages help
+
+At a 15% false-alert target, planning data alone warned 24.6 days ahead. With
+messages read by a model, the warning came 33.9 days ahead. In every scenario the
+gain was between 6.0 and 11.5 days.
+
+## Result 2: the agents did not
+
+Each approach listed up to 10 operations it expected to stop within 60 days. The
+rules were written down before the held-out run.
+
+| Approach | Coming stops found | Runs with no answer |
+|---|---|---|
+| Fixed extraction pass, one model step | 85% | 0 of 40 |
+| Planning data, no model | 75% | 0 of 40 |
+| Redesigned agent | 68% | 2 of 80 |
+| One agent | 51% | 16 of 80 |
+| Planner with subagents | 38% | 27 of 80 |
+
+The agents looked up messages only for orders the planning system already showed
+as short, so they missed the early signs. Splitting the work among subagents cost
+more and failed more often. I removed the subagents and moved the fixed lookups
+into code, which helped but did not close the gap.
+
+## Decisions
+
+| Decision | Instead of | Why |
+|---|---|---|
+| Code computes shortages and dates | The model works them out | The same records always give the same answer |
+| Shared servers hold the data | Tools built into one agent | Every agent gets the same access checks, by person and program, on every call |
+| A person approves each action | The agent acts on its own | An instruction hidden in a message cannot change a record |
+| Fixed lookups run in code | Subagents decide what to look up | Runs with no answer fell to 2 of 80 |
+
+## Limits
+
+- The data and the messages are invented, and the messages come from a few
+  templates.
+- The agent comparison used one model and 40 questions.
+- The redesigned agent was tested on questions whose earlier results I had
+  already seen, so its figure may be flattering.
+- The test scored a short list. It did not score explanations or proposed actions.
+
+Read the [message comparison](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/comparison.md), the
+[agent comparison](https://github.com/newking9088/LineageOps-Deep-Agent/blob/main/docs/agent-comparison.md), and the
+[decision records](https://github.com/newking9088/LineageOps-Deep-Agent/tree/main/docs/decisions).

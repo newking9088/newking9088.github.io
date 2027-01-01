@@ -25,7 +25,7 @@ const handsOn = work.filter((w) => w.data.tier === "hands-on");
     </div>
 
     <section class="hands-on">
-      <h2>Hands-on range</h2>
+      <h2>Prototype, machine learning and data</h2>
       <p class="muted">Hands-on projects that keep me close to the tools my teams use.</p>
       <div class="grid grid-2">
         {handsOn.map((w) => (
@@ -39,11 +39,11 @@ const handsOn = work.filter((w) => w.data.tier === "hands-on");
       <ul>
         <li>
           <a href="https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation">Property valuation and recommendation</a>:
-          an ensemble valuation model with a nearest-neighbor recommender.
+          an ensemble valuation model, with R² above 0.90 on validation data, and a nearest-neighbor recommender.
         </li>
         <li>
           <a href="https://github.com/newking9088/product_recommendation_nlp_roberta_vader">Sentiment-aware product recommendation</a>:
-          a RoBERTa and VADER comparison that improved recommendation accuracy by 17% over rating-based ranking.
+          compares RoBERTa and VADER sentiment scores as a signal for ranking products.
         </li>
       </ul>
     </section>

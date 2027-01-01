@@ -1,0 +1,47 @@
+---
+title: "Customer ranking: correcting a flawed evaluation"
+summary: I found two mistakes that made my own model look better than it was, fixed them, and published the lower numbers. I would not deploy the corrected model.
+order: 7
+tier: hands-on
+role: Designer and builder
+stack: [Python, XGBoost, scikit-learn, GitHub Actions]
+outcomes:
+  - { value: "12% vs 22%", label: "of subscribers in the first 10% of the latest calls: a simple rule beats the model" }
+  - { value: "44% vs 25%", label: "of subscribers in the first 10% of calls on a random sample" }
+repo: https://github.com/newking9088/marketing_campaign_customer_segmentation_classification
+---
+
+## The problem
+
+A bank sells term deposits by phone and cannot call everyone. Which customers
+should it call first?
+
+## What was wrong
+
+My first analysis reported a recall of 77% and an F1 score of 0.66. Two mistakes
+made those numbers too good:
+
+- **Call length was the strongest feature.** It is known only after the call ends,
+  so it cannot help decide whom to call.
+- **The decision threshold was chosen on the test rows.** The test no longer
+  measured how the model does on customers it has not seen.
+
+## Results without them
+
+Share of subscribers reached in the first 10% of calls:
+
+| Test rows | Model | Past subscribers first |
+|---|---|---|
+| Random sample | 44.0% | 25.5% |
+| Latest calls | 11.7% | 22.4% |
+
+On the random sample, recall falls to 0.59 and F1 to 0.50. On the latest calls the
+model does about as well as chance. A random split mixes periods with very
+different subscription rates, and a real campaign never has that help.
+
+## What I take from it
+
+Test on the newest data, and compare with a rule that needs no model. Automated
+tests now fail if call length returns or if the test rows affect the threshold.
+
+The data covers one bank in Portugal from 2008 to 2010.

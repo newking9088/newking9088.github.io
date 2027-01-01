@@ -1,9 +1,9 @@
 ---
-title: Agentic fraud risk assessment platform
+title: Risk and control assessment platform
 summary: A multi-tenant platform that turns a business-process document into a rated fraud risk register. The model classifies and explains, deterministic code scores, and a person approves every step.
 order: 3
 role: Architect and engineer
-stack: [FastAPI, React, PostgreSQL row-level security, OpenAI-compatible LLM, Better Auth, GitHub Actions]
+stack: [FastAPI, React, PostgreSQL row-level security, Terraform on Azure, OpenAI-compatible LLM, GitHub Actions]
 outcomes:
   - { value: "7", label: "guided steps, each human-reviewed" }
   - { value: "96", label: "diagnostic questions, answered in two passes" }
@@ -67,10 +67,25 @@ decides the number.
 | Tenant isolation in Postgres row-level security | Filtering by tenant in application code | A route bug cannot leak another tenant's rows, and tests run against a real database to prove it |
 | Taxonomy, controls and questions as uploaded data | Industry-specific code branches | A new industry is a content change |
 
-## What I would do next
+## The infrastructure
 
-The repository lists its limits openly, and these are the first things I would
-close:
+A [companion repository](https://github.com/newking9088/risk_control_assessment_agentic_solution_iac) creates the Azure services with one Terraform
+module that serves four environments. Services are off by default, firewalls deny
+by default, and services are reached through private endpoints. Anyone can run
+every check without a cloud account. It is validated and tested, but it was never
+applied to a real subscription.
+
+## What is not done yet
+
+The repository lists its limits openly:
+
+- **The quality of the model's suggestions is not measured.** This is the first
+  gap I would close.
+- **Changes are not written to the audit log.** The table exists, but nothing
+  fills it yet.
+- **Uploaded files are not kept,** only their text.
+
+After those, I would add:
 
 - A golden-set evaluation harness for the applicability and rating labels, run
   in CI.

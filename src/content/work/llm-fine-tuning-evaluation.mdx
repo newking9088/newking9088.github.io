@@ -1,30 +1,24 @@
 ---
-title: LLM fine-tuning, retrieval and evaluation
-summary: Fine-tuning, distillation and retrieval experiments across model families, with methods for evaluating generated output. The groundwork for choosing models on evidence.
-order: 5
+title: Language model experiments
+summary: Notebooks on fine-tuning, distillation, retrieval and the evaluation of generated text. Hands-on range, not production models.
+order: 10
 tier: hands-on
 role: Designer and builder
 stack: [Llama-3 8B, BERT, FLAN-T5, Vector database, PyTorch]
 outcomes:
-  - { value: "3", label: "model families fine-tuned: Llama-3, BERT and FLAN-T5" }
+  - { value: "3", label: "model families: Llama-3, BERT and FLAN-T5" }
 repo: https://github.com/newking9088/gpt_llama_rag_fine_tuning_classification
 ---
 
-## The question
-
-Which model should a task use? Reputation and benchmark tables do not answer
-it. The answer comes from measuring candidate models on the task itself.
-
-## What the project covers
+## What the notebooks cover
 
 - **Fine-tuning** Llama-3 8B, BERT and FLAN-T5.
 - **Knowledge distillation** from a larger model into a smaller one.
 - **Retrieval** with a chatbot over a vector database.
-- **Evaluation methods** for generated output, so models can be compared on
-  the same task.
+- **Evaluation methods** for generated text.
 
-## Why it matters
+## Limits
 
-This is the habit I bring to production work: a model is chosen by an
-evaluation on the task it will do, and the comparison is kept so the choice
-can be revisited when new models arrive.
+These are experiments. The recorded BERT classification results are close to
+chance, with a ROC-AUC of 0.47 to 0.54, so they show the method and not a useful
+classifier.

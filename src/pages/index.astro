@@ -48,9 +48,9 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
         <p class="role-pill"><span class="pulse-dot" aria-hidden="true"></span>{site.role} · Northrop Grumman</p>
         <h1>I take AI from an executive question to a <span class="grad">governed</span> production system.</h1>
         <p class="lede">
-          I lead AI decision-support from problem framing to delivery, used by about 1,000
-          users and adopted across 10+ teams and 5+ programs. Before that I led a
-          15-person AI team at PwC serving four S&amp;P 500 financial institutions.
+          I set AI architecture standards, brief executives on what to build and what to stop,
+          and lead design reviews. About 1,000 people use the systems I lead. Before that I
+          led a 15-person AI team at PwC serving four S&amp;P 500 financial institutions.
         </p>
         <div class="cta">
           <a class="btn primary" href={`/work/${featured.id}/`}>How I lead an AI program <span aria-hidden="true">&rarr;</span></a>
@@ -125,7 +125,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
       </div>
       <a class="more" href="/work/">All case studies <span aria-hidden="true">&rarr;</span></a>
     </header>
-    <div class="grid grid-3">
+    <div class="grid grid-2">
       {selected.map((w) => (
         <WorkCard
           href={`/work/${w.id}/`}
@@ -138,7 +138,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
     </div>
 
     <div class="hands-on" aria-labelledby="hands-on">
-      <h3 id="hands-on">Hands-on range</h3>
+      <h3 id="hands-on">Prototype, machine learning and data</h3>
       <ul>
         {handsOn.map((w) => (
           <li>
@@ -148,7 +148,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "n
         ))}
         <li>
           <a href="https://github.com/newking9088/real_estate_cost_estimation_and_property_recommendation">Property valuation and recommendation</a>
-          <span class="ho-metric">valuations within a 5% margin</span>
+          <span class="ho-metric">R² above 0.90 on validation data</span>
         </li>
       </ul>
     </div>
